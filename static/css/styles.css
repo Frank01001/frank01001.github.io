@@ -9,7 +9,7 @@ a {
     text-decoration: none;
 }
 
-.container-fluid, .row {
+.container-fluid {
     min-height: 100vh;
 }
 
@@ -62,5 +62,4 @@ a {
     .col-lg-auto {
         width: 32rem !important;
     }
-    
 }
