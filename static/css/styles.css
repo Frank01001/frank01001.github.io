@@ -5,6 +5,10 @@ body, html {
     font-family: 'Source Code Pro', sans-serif;
 }
 
+a {
+    text-decoration: none;
+}
+
 .container-fluid, .row {
     min-height: 100vh;
 }
@@ -23,10 +27,9 @@ body, html {
 }
 
 .pixel-art {
-    width: 13rem;
-    height: 13rem;
     display: inline-block;
     margin: 0 auto;
+    width: 90%;
     image-rendering: pixelated;
 }
 
@@ -57,7 +60,7 @@ body, html {
 
 @media (min-width: 992px) {
     .col-lg-auto {
-        width: 30rem !important;
+        width: 32rem !important;
     }
     
 }
