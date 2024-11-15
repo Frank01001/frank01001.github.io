@@ -88,7 +88,7 @@
                         <a href="https://libdebug.org" style="color: #33aa5f; font-family: 'Nunito', sans-serif; font-weight: bold;">
                             libdebug</a>.
                         <br><br>
-                        Formerly dabbled in Game Development and modding.
+                        Formerly dabbled in Game Development and Modding.
                         <br><br>
                     </p>
 
@@ -100,27 +100,78 @@
                 <h1>Main Projects</h1>
                 <p>Here are some of the main projects I have worked on:</p>
                 
-                <div class="row row-cols-1 g-4">
-                    <!-- Project 1 -->
-                    <div class="col">
-                        <div class="card h-100 bg-dark text-light">
-                            <img src="/api/placeholder/400/300" class="card-img-top" alt="libdebug">
-                            <div class="card-body">
-                                <h5 class="card-title text-center">libdebug</h5>
-                                <p class="card-text">Description of Project 1</p>
-                            </div>
+                <!-- libdebug -->
+                <div style="display: flex; align-items: center; padding: 2rem;">
+                    <a href="https://libdebug.org" style="text-decoration: none; color: white; display: flex; align-items: center;">
+                        <img src="/static/images/projects/libdebug_logo.png" alt="libdebug" style="width: 10rem; height: 10rem; margin-right: 2rem;">
+                        <div>
+                            <h2 style="font-family: 'Nunito', sans-serif; font-size: 3.5rem; font-weight: bold; margin: 0;">libdebug</h2>
                         </div>
+                    </a>                    
+                    <div style="border-left: 2px solid #ccc; height: 10rem; margin: 0 2rem;"></div>
+                    <div>
+                        <p>An open-source Python library to automate the debugging of a binary executable.</p>
+                        <ul>
+                            <li>Maintainer</li>
+                            <li><a href="https://docs.libdebug.org">Documentation</a> Editor</li>
+                            <li>Graphic Designer</li>
+                        </ul>
                     </div>
-                    
-                    <!-- Project 2 -->
-                    <div class="col">
-                        <div class="card h-100 bg-dark text-light">
-                            <img src="/api/placeholder/400/300" class="card-img-top" alt="Project 2">
-                            <div class="card-body">
-                                <h5 class="card-title text-center">Project 2</h5>
-                                <p class="card-text">Description of Project 2</p>
-                            </div>
-                        </div>
+                </div>
+
+                <h1>CTF Competitions</h1>
+                <div style="display: flex; align-items: center; gap: 3.8rem;">
+                    <a href="https://toh.necst.it/">
+                        <img alt="Tower of Hanoi logo" src="https://ctftime.org/media/team/Tower_withscritta.png" style="width: 10rem;">
+                    </a>
+                    <a href="https://mhackeroni.it/">
+                        <img src="https://mhackeroni.it/assets/img/logo.png" style="width: 10rem; filter: url(#colorFilter);" alt="mhackeroni logo">
+                        <svg width="0" height="0">
+                            <filter
+                                 style="color-interpolation-filters:sRGB;"
+                                 id="colorFilter"
+                                 x="0"
+                                 y="0"
+                                 width="1"
+                                 height="1">
+                              <feColorMatrix
+                                   values="1"
+                                   type="saturate"
+                                   result="colormatrix1" />
+                              <feColorMatrix
+                                   values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -10 -10 10 -1.59828 0"
+                                   in="SourceGraphic"
+                                   result="colormatrix2" />
+                              <feFlood
+                                   flood-color="rgb(255,255,255)"
+                                   flood-opacity="1"
+                                   result="flood" />
+                              <feComposite
+                                   in2="colormatrix2"
+                                   operator="in"
+                                   result="composite1" />
+                              <feMerge result="merge">
+                                <feMergeNode in="colormatrix1" />
+                                <feMergeNode in="composite1" />
+                              </feMerge>
+                              <feComposite
+                                   in="merge"
+                                   in2="SourceGraphic"
+                                   operator="in"
+                                   result="composite2" />
+                            </filter>
+                        </svg>
+                    </a>
+                    <div style="border-left: 2px solid #ccc; height: 10rem; margin: 0 2rem;"></div>
+                    <div>
+                        <p>Category: pwn</p>
+                        <ul>
+                            <li>Primary Team: Tower of Hanoi since Sep. 2023</li>
+                            <li>Secondary Team: mhackeroni since May 2024</li>
+                            <br>
+                            Major Competitions:
+                            <li>DEF CON 32 CTF Finals (6th place)</li>
+                        </ul>
                     </div>
                 </div>
             </div>
