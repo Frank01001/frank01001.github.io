@@ -54,7 +54,7 @@
                         <br>
                         <span class="material-icons">email</span> <a href="mailto: fra.pa@outlook.it" style="color: lightblue;">fra.pa@outlook.it</a>
                         <br>
-                        <span class="material-icons">history_edu</span> <a href="" style="color: azure;">Curriculum Vitae</a>
+                        <span class="material-icons">history_edu</span> <a href="/static/files/current_cv.pdf" style="color: azure;">Curriculum Vitae</a>
                         <br>
                         <div class="social-icons">
                             <a href="https://github.com/Frank01001" class="text-light">
@@ -66,11 +66,14 @@
                             <a href="https://x.com/Frank01001" class="text-light">
                                 <img src="static/images/twitter-logo.webp" alt="Twitter" class="social-icon">
                             </a>
+                            <!-- <a href="https://scholar.google.com/" class="text-light">
+                                <img src="static/images/scholar.webp" alt="Google Scholar" class="social-icon">
+                            </a> -->
                         </div>
                     </p>
                     <hr class="w-75">
                     <p class="text-light">
-                        InfoSec Ph.D. student at Politecnico di Milano.
+                        24 y/o, InfoSec Ph.D. student at Politecnico di Milano.
                         Department: <a href="https://www.deib.polimi.it/ita/personale/dettagli/1323872" style="color: green;">
                         DEIB</a>
                         <br><br>
@@ -80,7 +83,7 @@
                                 Tower of Hanoi
                             </a>
                             and
-                            <a href="https://ctftime.org/team/57788/" style="color: #aa2828">
+                            <a href="https://ctftime.org/team/57788/" style="color: #c03939">
                                 m<span style="color: #c1bb22;">hack</span>eroni</a>.
                         <br><br>
                         Maintainer, Documentation Editor on 
@@ -97,83 +100,286 @@
             
             <!-- Main Content -->
             <div class="col px-5 py-5" id="content">
-                <h1>Main Projects</h1>
-                <p>Here are some of the main projects I have worked on:</p>
+                <!-- Research -->
+                <h1>🏛️ Research Activity</h1>
+                <p>My research is focused on the field of Cybersecurity and Artificial Intelligence, with a particular interest in the following topics:</p>
+                <ul>
+                    <li>Machine Learning for Security</li>
+                    <li>Language Modeling</li>
+                    <li>Software Security</li>
+                    <li>Adversarial Machine Learning</li>
+                </ul>
+
+                As a Ph.D. student, I am maily working on the <a href="https://impactchallenge.withgoogle.com/techforsocialgood-it/fellowship">Google.org Tech for Social Good</a> impact challenge, building tools for small and medium-sized enterprises to improve their cybersecurity posture.
+                My supervisor is <a href="https://www.deib.polimi.it/eng/people/details/642676">Prof. Michele Carminati</a>. The research group has other two faculty members: <a href="https://www.deib.polimi.it/eng/personale/details/407782">Prof. Stefano Zanero</a> and <a href="https://www.deib.polimi.it/eng/people/details/904890">Prof. Stefano Longari</a>.
+                <hr style="border-top: 1px solid #ccc; margin: 2rem 0;">
+                
+                <!-- Main Projects -->
+                <h1>💻 Main Projects</h1>
+                <p>Here are some of the main projects I have worked on outside of my research activity:</p>
                 
                 <!-- libdebug -->
-                <div style="display: flex; align-items: center; padding: 2rem;">
-                    <a href="https://libdebug.org" style="text-decoration: none; color: white; display: flex; align-items: center;">
-                        <img src="/static/images/projects/libdebug_logo.png" alt="libdebug" style="width: 10rem; height: 10rem; margin-right: 2rem;">
+                <div class="proj-block">
+                    <a href="https://libdebug.org" style="text-decoration: none; color: white; align-items: center;">
+                        <img src="/static/images/projects/libdebug_logo.png" alt="libdebug" class="libdebug-logo">
                         <div>
-                            <h2 style="font-family: 'Nunito', sans-serif; font-size: 3.5rem; font-weight: bold; margin: 0;">libdebug</h2>
+                            <h2 class="libdebug-header">libdebug</h2>
                         </div>
                     </a>                    
-                    <div style="border-left: 2px solid #ccc; height: 10rem; margin: 0 2rem;"></div>
+                    <div class="proj-vrule"></div>
                     <div>
                         <p>An open-source Python library to automate the debugging of a binary executable.</p>
                         <ul>
                             <li>Maintainer</li>
                             <li><a href="https://docs.libdebug.org">Documentation</a> Editor</li>
-                            <li>Graphic Designer</li>
+                            <li>Artist</li>
                         </ul>
                     </div>
                 </div>
+                <hr style="border-top: 1px solid #ccc; margin: 2rem 0;">
+                <!-- Publications -->
+                <h2>📜 Publications</h2>
+                <ul>
+                    <li class="big-li">Gabriele Digregorio, Roberto Alessandro Bertolini, Francesco Panebianco, Mario Polino.<br>
+                        <em>"Poster: libdebug, Build Your Own Debugger for a Better (Hello) World"</em>.
+                        In proceedings of ACM CCS 2024, October 14–18, 2024, Salt Lake City, UT, USA.
+                        DOI: <a href="https://doi.org/10.1145/3658644.3691391">10.1145/3658644.3691391</a><br>
+                        Proceedings TBA.
+                    </li>
+                    <li class="big-li">
+                        Marco Di Gennaro, Francesco Panebianco, Marco Pianta, Stefano Zanero, Michele Carminati.<br>
+                        <em>"Amatriciana: Exploiting Temporal GNNs for Robust and Efficient Money Laundering Detection"</em>.
+                        Workshop on AI for Financial Crime Fight @ IEEE ICDM 2024, December 9-12, 2024, Abu Dhabi, UAE.
+                        DOI: TBA<br>
+                        Proceedings TBA.
+                    </li>
+                </ul>
+                <hr style="border-top: 1px solid #ccc; margin: 2rem 0;">
+                <!-- CTF Competitions -->
+                <h1>🏳️ CTF Competitions</h1>
+                <table class="ctf-table">
+                    <tr class="s-proj-table-element">
+                        <td class="s-proj-table-idblock" style="width: 15%; text-align: center;">
+                            <a href="https://toh.necst.it/">
+                                <svg
+                            viewBox="-50 -25 175 175" 
+                            width="10rem" 
+                            height="auto">
+                            <g
+                                inkscape:label="Layer 1"
+                                inkscape:groupmode="layer"
+                                id="layer1">
+                                <g
+                                    id="g98"
+                                    transform="matrix(0.26458282,0,0,0.26458333,-350.61506,-17.286041)">
+                                    <g
+                                        id="g2">
+                                            <path
+                                        d="m 1618.13,399.95 v -9.29 c -10.55,6.47 -22.95,10.2 -36.21,10.2 -12.43,0 -24.09,-3.29 -34.19,-9.03 V 556.1 h 3.56 c 0.95,0 1.82,0.03 2.63,0.05 0.78,0.02 1.51,0.04 2.22,0.04 1.08,0 1.98,-0.05 2.83,-0.16 33.26,-4.2 58.65,-32.41 59.06,-65.62 0.26,-20.99 0.2,-42.32 0.15,-62.95 -0.03,-9.16 -0.05,-18.34 -0.05,-27.51 z"
+                                        id="path1"
+                                        style="fill:#ffffff;fill-opacity:1" />
+                                    
+                                            <path
+                                        d="m 1790.04,93.19 -0.25,-3.29 -40.7,0.03 c -18.83,0.02 -37.65,0.04 -56.48,0.04 l -305.09,-0.06 c -5.83,0 -9.34,0 -11.58,2.55 -2.24,2.55 -1.79,5.93 -0.99,12.06 4.08,30.93 33.43,56.32 65.43,56.59 11.92,0.1 24.79,0.15 40.5,0.15 9.61,0 19.21,-0.02 28.82,-0.03 9.6,-0.02 19.21,-0.03 28.81,-0.03 h 8.48 v 110.14 c 10.27,-6 22.2,-9.45 34.93,-9.45 13.26,0 25.66,3.74 36.21,10.2 V 161.18 h 6.53 c 8.35,0 16.7,0.01 25.04,0.02 8.35,0.01 16.7,0.02 25.05,0.02 18.12,0 32.08,-0.05 45.25,-0.15 7.08,-0.06 14.17,-0.91 21.06,-2.54 29.24,-6.92 51.21,-36.24 48.98,-65.34 z"
+                                        id="path2"
+                                        style="fill:#ffffff;fill-opacity:1" />
+                                    </g>    
+                                    <path
+                                        class="st3"
+                                        d="m 1522.81,365.89 c -3.11,0 -6.22,0.01 -9.33,0.01 -7.01,-0.01 -8.08,3.74 -8.06,9.4 0.09,23.57 0.14,47.13 -0.01,70.7 -0.19,30.85 -21.96,56.54 -52.22,61.7 -2.83,0.48 -5.82,0.06 -9.82,0.06 0,-4.3 0,-8.07 0,-11.84 -0.01,-39.18 0.02,-78.37 -0.04,-117.55 -0.02,-11.59 -0.13,-11.59 -11.3,-13.13 -26.06,-3.59 -48.73,-25.97 -52.73,-51.73 -1,-6.44 0.21,-9.68 7.72,-9.46 14.51,0.43 29.04,0.12 43.57,0.11 12.84,-0.01 12.86,-0.02 12.85,-13.28 -0.01,-35.35 -0.04,-70.7 -0.05,-106.05 0,-10.63 0.02,-10.64 10.96,-10.64 13.98,0 27.96,0.36 41.92,-0.11 7.35,-0.25 9.38,2.49 9.32,9.52 -0.3,36.17 -0.22,72.34 -0.2,108.51 0.01,12.09 0.12,12.19 12.57,12.21 0.35,0 0.69,0 1.04,0 -3.59,8.3 -5.58,17.45 -5.58,27.05 0.01,12.58 3.44,24.38 9.39,34.52 z m 210.49,-61.74 c -11.71,0.02 -11.96,-0.14 -11.97,-11.88 -0.02,-35.9 -0.26,-71.8 0.18,-107.69 0.1,-8.5 -2.78,-11 -10.84,-10.69 -13.41,0.52 -26.85,0.14 -40.27,0.31 -10.78,0.13 -10.82,0.24 -10.83,11.06 -0.04,36.17 -0.21,72.34 0.09,108.51 0.07,8.24 -2.7,10.81 -10.97,10.74 -1.25,-0.01 -2.51,-0.01 -3.76,-0.02 3.53,8.25 5.49,17.33 5.49,26.85 0,12.5 -3.38,24.22 -9.25,34.31 1.01,0 2.02,0 3.03,0 15.52,0.05 15.57,0.59 15.58,16.4 0.03,39.18 0.08,78.37 -0.08,117.55 -0.03,6.54 1.46,9.67 8.93,8.34 30.86,-5.46 52.47,-30.77 52.57,-62.17 0.07,-23.29 0.16,-46.58 0.02,-69.87 -0.04,-7.04 2.52,-9.83 9.92,-10.8 7.95,-1.03 16.2,-3.5 23.19,-7.38 20.17,-11.2 30.26,-29.07 32.12,-53.61 -18.74,0.04 -35.95,0.01 -53.15,0.04 z"
+                                        id="path46"
+                                        style="fill:#ffa719;fill-opacity:1" />
+                                </g>
+                                <g
+                                    inkscape:label="Layer 1"
+                                    id="layer1-3"
+                                    transform="matrix(1.2735971,0,0,1.2735996,17.10893,-44.217243)">
+                                    <path
+                                        style="fill:#ffa719;fill-opacity:1;stroke:none;stroke-width:0.0820332;stroke-opacity:1"
+                                        d="m 30.581666,91.521511 0.132802,2.329443 c 1.265121,4.201436 18.056076,3.878559 18.611647,0.05306 l 0.127547,-2.295294 c -1.507147,3.263832 -16.670778,3.51972 -18.872036,-0.08719 z"
+                                        id="path1-2-1"
+                                        sodipodi:nodetypes="ccccc" />
+                                    <path
+                                        style="fill:#ffa719;fill-opacity:1;stroke:none;stroke-width:0.0656156;stroke-opacity:1"
+                                        d="m 32.443107,89.043378 0.159615,2.249144 c 0.949629,2.856038 14.563439,2.6988 14.83195,-0.05438 l 0.103599,-2.124997 c -1.309952,2.25347 -13.354034,2.351433 -15.095177,-0.06973 z"
+                                        id="path1-6-9"
+                                        sodipodi:nodetypes="cccccc" />
+                                    <path
+                                        style="fill:#ffa719;fill-opacity:1;stroke:none;stroke-width:0.0498671;stroke-opacity:1"
+                                        d="m 34.476262,86.714279 0.08432,2.23062 c 1.00855,1.786508 10.653933,1.736018 10.931997,-0.06788 l 0.06417,-2.007876 c -1.154103,1.421781 -9.507062,1.51195 -11.080419,0.0093 z"
+                                        id="path1-6-2-4"
+                                        sodipodi:nodetypes="cccccc" />
+                                    <path
+                                        style="fill:#ffa719;fill-opacity:1;stroke:none;stroke-width:0.0365843;stroke-opacity:1"
+                                        d="m 35.989312,86.661818 c 0.873872,1.100266 7.30659,1.053918 8.068204,0.02633 l 0.05187,-2.267892 c -0.891775,0.724082 -7.05709,0.850967 -8.162232,-0.0471 -0.02112,0.617968 0.01879,1.670828 0.04214,2.288678 z"
+                                        id="path2-0-7"
+                                        sodipodi:nodetypes="cccccc" />
+                                    <path
+                                        style="fill:#ffa719;fill-opacity:1;stroke:none;stroke-width:0.0159247;stroke-opacity:1"
+                                        d="m 38.590801,84.310252 c -0.02514,0.289429 2.4813,0.393293 2.869183,0.0647 l 0.0093,-2.399409 c -0.447841,0.216076 -2.278227,0.261393 -2.879161,0.02831 -0.0093,0.269 -0.0094,2.037447 6.21e-4,2.306394 z"
+                                        id="path3-2-8"
+                                        sodipodi:nodetypes="cccccc" />
+                                </g>
+                            </g>
+                            </svg>
+                            </a>
+                            <a href="https://mhackeroni.it/">
+                                <img src="https://mhackeroni.it/assets/img/logo.png" style="width: 10rem; filter: url(#colorFilter);" alt="mhackeroni logo">
+                                <svg width="0" height="0">
+                                    <filter
+                                        style="color-interpolation-filters:sRGB;"
+                                        id="colorFilter"
+                                        x="0"
+                                        y="0"
+                                        width="1"
+                                        height="1">
+                                    <feColorMatrix
+                                        values="1"
+                                        type="saturate"
+                                        result="colormatrix1" />
+                                    <feColorMatrix
+                                        values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -10 -10 10 -1.59828 0"
+                                        in="SourceGraphic"
+                                        result="colormatrix2" />
+                                    <feFlood
+                                        flood-color="rgb(255,255,255)"
+                                        flood-opacity="1"
+                                        result="flood" />
+                                    <feComposite
+                                        in2="colormatrix2"
+                                        operator="in"
+                                        result="composite1" />
+                                    <feMerge result="merge">
+                                        <feMergeNode in="colormatrix1" />
+                                        <feMergeNode in="composite1" />
+                                    </feMerge>
+                                    <feComposite
+                                        in="merge"
+                                        in2="SourceGraphic"
+                                        operator="in"
+                                        result="composite2" />
+                                    </filter>
+                                </svg>
+                            </a>
+                        </td>
+                        <td class="s-proj-table-descblock">
+                            <p>Category: <span class="fw-bold">/pwn</span> /rev</p>
+                            <ul class="list-unstyled">
+                                <li>Primary Team: <em>Tower of Hanoi</em> since Sep. 2023</li>
+                                <li>Secondary Team: <em>mhackeroni</em> since May 2024</li>
+                                <br>
+                                <p class="mb-1">Major Competitions:</p>
+                                <li>DEF CON 32 CTF Finals (6th place)</li>
+                            </ul>
+                        </td>
+                    </tr>
+                </table>
+                
 
-                <h1>CTF Competitions</h1>
-                <div style="display: flex; align-items: center; gap: 3.8rem;">
-                    <a href="https://toh.necst.it/">
-                        <img alt="Tower of Hanoi logo" src="https://ctftime.org/media/team/Tower_withscritta.png" style="width: 10rem;">
+                <hr style="border-top: 1px solid #ccc; margin: 2rem 0;">
+                <!-- Awards -->
+                <h1>🏆 Awards</h1>
+                <ul style="padding-left: 1.5rem;">
+                    <li>
+                        <img src="https://www.sigsac.org/ccs/CCS2024/img/CCS-logo.png" alt="ACM SIGSAC Logo" style="width: 2.5rem;">
+                        ACM CCS 2024 - Best Poster Award (<a href="https://www.linkedin.com/feed/update/urn:li:activity:7253659769335390208/">read post</a>)
+                    </li>
+                    <li>
+                        <img src="https://www.sigsac.org/ccs/CCS2024/img/CCS-logo.png" alt="ACM SIGSAC Logo" style="width: 2.5rem;">
+                        ACM CCS 2024 - Community's Choice Poster Award (<a href="https://www.linkedin.com/feed/update/urn:li:activity:7253659769335390208/">read post</a>)
+                    </li>
+                </ul>
+                <hr style="border-top: 1px solid #ccc; margin: 2rem 0;">
+                <!-- Smaller Projects -->
+                <h1>🛠️ Smaller Projects</h1>
+                <!-- <div style="display: flex; align-items: center; gap: 3.8rem;">
+                    <a href="https://github.com/Frank01001/liballocate">
+                        <img src="https://raw.githubusercontent.com/Frank01001/liballocate/main/logo.png" alt="liballocate logo" style="width: 10rem;">
                     </a>
-                    <a href="https://mhackeroni.it/">
-                        <img src="https://mhackeroni.it/assets/img/logo.png" style="width: 10rem; filter: url(#colorFilter);" alt="mhackeroni logo">
-                        <svg width="0" height="0">
-                            <filter
-                                 style="color-interpolation-filters:sRGB;"
-                                 id="colorFilter"
-                                 x="0"
-                                 y="0"
-                                 width="1"
-                                 height="1">
-                              <feColorMatrix
-                                   values="1"
-                                   type="saturate"
-                                   result="colormatrix1" />
-                              <feColorMatrix
-                                   values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -10 -10 10 -1.59828 0"
-                                   in="SourceGraphic"
-                                   result="colormatrix2" />
-                              <feFlood
-                                   flood-color="rgb(255,255,255)"
-                                   flood-opacity="1"
-                                   result="flood" />
-                              <feComposite
-                                   in2="colormatrix2"
-                                   operator="in"
-                                   result="composite1" />
-                              <feMerge result="merge">
-                                <feMergeNode in="colormatrix1" />
-                                <feMergeNode in="composite1" />
-                              </feMerge>
-                              <feComposite
-                                   in="merge"
-                                   in2="SourceGraphic"
-                                   operator="in"
-                                   result="composite2" />
-                            </filter>
-                        </svg>
-                    </a>
-                    <div style="border-left: 2px solid #ccc; height: 10rem; margin: 0 2rem;"></div>
-                    <div>
-                        <p>Category: pwn</p>
-                        <ul>
-                            <li>Primary Team: Tower of Hanoi since Sep. 2023</li>
-                            <li>Secondary Team: mhackeroni since May 2024</li>
-                            <br>
-                            Major Competitions:
-                            <li>DEF CON 32 CTF Finals (6th place)</li>
-                        </ul>
-                    </div>
-                </div>
+                </div> -->
+                <table class="smallproj-table">
+                    <tr class="s-proj-table-element">
+                        <td class="s-proj-table-idblock">
+                            <a href="https://github.com/Frank01001/pyRAIsrc" class="s-proj-title">
+                                <span class="s-proj-icon">📻</span> pyRAIsrc (2022)
+                            </a>
+                        </td>
+                        <td class="s-proj-table-descblock">
+                            Python library to encode and decode the now deprecated INRIM time signal.
+                        </td>
+                    </tr>
+                    <tr class="s-proj-table-element">
+                        <td class="s-proj-table-idblock">
+                            <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2154933273" class="s-proj-title">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Half-Life_lambda_logo.svg/365px-Half-Life_lambda_logo.svg.png?20171124182111" class="s-proj-icon">
+                                H.E.V. Suit Mod for Half Life Alyx - Source 2 VScript (2020)
+                            </a>
+                        </td>
+                        <td class="s-proj-table-descblock">
+                            A steam workshop mod for Half-Life: Alyx to simulate the HEV Suit from Half-Life 2.
+                        </td>
+                    </tr>
+                    <tr class="s-proj-table-element">
+                        <td class="s-proj-table-idblock">
+                            <a href="https://github.com/Frank01001/Unity---HL-A-Gravity-Gloves-Basic-Implementation" class="s-proj-title">
+                                <span style="font-size: 3rem; font-weight: bold;">VR</span>
+                                Gravity Gloves Unity Tech Demo (2020)
+                            </a>
+                        </td>
+                        <td class="s-proj-table-descblock">
+                            A basic implementation of the Gravity Gloves from Half-Life: Alyx in Unity. It uses the legacy SteamVR API on Unity 2019.3.7f1.
+                        </td>
+                    </tr>
+                    <tr class="s-proj-table-element">
+                        <td class="s-proj-table-idblock">
+                            <a href="/static/files/HydrogenTech 1.7.5 - Source Code.zip" class="s-proj-title">
+                                <img src="/static/images/projects/hydrogen_tech.png" class="s-proj-icon" style="image-rendering: pixelated;">
+                                Hydrogen Tech - Minecraft 1.7.2 (2014)
+                            </a>
+                        </td>
+                        <td class="s-proj-table-descblock">
+                            An addon mod for IndustrialCraft 2 that adds a new power system based on electrolysis and hydrogen fuel cells. Uses Minecraft Forge 1.7.2-10.12.1.1060
+                        </td>
+                    </tr>
+                    <tr class="s-proj-table-element">
+                        <td class="s-proj-table-idblock">
+                            <a href="https://youtu.be/dLoLrlvEC_U?si=y5OLxM-dK_DMDfUM" class="s-proj-title">
+                                <img src="/static/images/projects/tl2.png" class="s-proj-icon">
+                                Time Leap (2016)
+                            </a>
+                        </td>
+                        <td class="s-proj-table-descblock">
+                            A small game made in italian in RPG Maker VX Ace with PRISMA Produzioni.
+                        </td>
+                    </tr>
+                </table>
+                <hr style="border-top: 1px solid #ccc; margin: 2rem 0;">
+                <!-- Game Recomendations -->
+                <h1>🎮 Gaming Recommendations</h1>
+                <p>Here are some of my favorite games:</p>
+                <ul style="padding-left: 1.5rem;">
+                    <li>Black Mesa and the Half Life series</li>
+                    <li>Portal and Portal 2</li>
+                    <li>The Legend of Zelda: Majora's Mask</li>
+                    <li>The legend of Zelda: Minish Cap</li>
+                    <li>The Elder Scrolls V: Skyrim</li>
+                    <li>The Urbz: Sims in The City (Game Boy Advance)</li>
+                    <li>The Assassin's Creed Series</li>
+                    <li>Satisfactory</li>
+                    <li>Minecraft Beta 1.7.3 to release 1.7.10</li>
+                    <li>Stardew Valley</li>
+                </ul>
+                <h3>🗺️ Adventure Games</h3>
+                <p>(they deserve a separate section)</p>
+                <ul style="padding-left: 1.5rem;">
+                    <li>Technobabylon</li>
+                    <li>Ace Attorney series</li>
+                    <li>Sam and Max series</li>
+                    <li>Blackwell Series</li>
+                    <li>The Secret of Monkey Island 1 and 2</li>
+                    <li>Loom</li>
+                </ul>
+                <p>And last but not least, a very special mention for the game that got me into programming:<br>WarioWare D.I.Y. for the Nintendo DS.</p>
             </div>
         </div>
     </div>
