@@ -124,6 +124,23 @@ a {
     height: auto;
 }
 
+.image-cell {
+    text-align: center;
+    max-width: 250px; /* Optional: Adjust max size of the image cells */
+}
+
+.tshirt-preview {
+    width: 100%;
+    height: auto;
+    max-width: 200px; /* Adjusts image size */
+    margin-bottom: 10px; /* Adds space below the image */
+}
+
+.tshirt-caption {
+    margin-top: 10px; /* Adds space between the image and caption */
+    font-size: 1rem; /* Adjust font size for better readability */
+}
+
 @media (min-width: 1334px) {
     .col-lg-auto {
         width: 32rem !important;
@@ -133,6 +150,18 @@ a {
         width: 10rem;
         height: 10rem;
         margin-right: 2rem;
+    }
+
+    .tshirt-preview {
+        width: 100%;
+        height: auto;
+        max-width: 300px; /* Adjusts image size */
+        margin-bottom: 10px; /* Adds space below the image */
+    }
+    
+    .tshirt-caption {
+        margin-top: 10px; /* Adds space between the image and caption */
+        font-size: 2rem; /* Adjust font size for better readability */
     }
 }
 
