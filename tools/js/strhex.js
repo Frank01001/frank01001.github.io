@@ -146,7 +146,6 @@ function renderStack(inputString, architecture)
     // Helper function to format a block
     function formatBlock(block) {
         return block
-            .padEnd(wordSize, '\0')
             .split('')
             .map(char => {
                 const code = char.charCodeAt(0);
@@ -155,9 +154,20 @@ function renderStack(inputString, architecture)
             .join('');
     }
 
+    // If the last char is not a null byte, add one
+    if (inputString[inputString.length - 1] !== '\0')
+    {
+        inputString += '\0';
+    }
+
+    // Pad to multiple of wordSize
+    if (inputString.length % wordSize !== 0)
+    {
+        inputString += '\0'.repeat(wordSize - inputString.length % wordSize);
+    }
+
     // Break the input string into word-size blocks
     const numBlocks = Math.ceil(inputString.length / wordSize);
-
     const numDigits = Math.max(2, Math.ceil(Math.log2(numBlocks) / Math.log2(16)));
 
     for (let i = 0; i < numBlocks; i++) {
@@ -182,12 +192,15 @@ function renderStack(inputString, architecture)
         switch (architecture) {
             case "x64":
                 sp_name = "rsp";
+                stackBlock.style.width = "24rem";
                 break;
             case "x86":
                 sp_name = "esp";
+                stackBlock.style.width = "15rem";
                 break;
             case "arm64":
                 sp_name = "sp";
+                stackBlock.style.width = "24rem";
                 break;
         }
 
@@ -224,6 +237,10 @@ function stringToHexstring(input)
     {
         hex += "\\x" + input.charCodeAt(i).toString(16);
     }
+
+    // Add terminating null byte
+    hex += "\\x00";
+    
     return hex;
 }
 
