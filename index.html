@@ -5,6 +5,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Frank01001</title>
+    <meta name="description" content="Francesco Panebianco (Frank01001) is an InfoSec Ph.D. Candidate at Politecnico di Milano." />
+
+    <!-- ———— OPEN GRAPH  (Facebook, WhatsApp, LinkedIn, etc.) ———— -->
+    <meta property="og:type"        content="website">
+    <meta property="og:url"         content="https://frank01001.com">
+    <meta property="og:title"       content="Frank01001 - Personal Page">
+    <meta property="og:description" content="Francesco Panebianco (Frank01001) is an InfoSec Ph.D. Candidate at Politecnico di Milano.">
+    <meta property="og:image"       content="https://frank01001.com/static/images/preview.webp">
+    <meta property="og:image:alt"   content="Personal Preview">
+    <meta property="og:locale"      content="en_GB">
+    <meta property="og:site_name"   content="Frank01001">
+
+    <!-- ———— TWITTER / X ———— -->
+    <meta name="twitter:card"        content="summary_large_image">  <!-- 2:1 aspect; uses same 1200×630 image -->
+    <meta name="twitter:site"        content="@Frank01001">
+    <meta name="twitter:url"         content="https://frank01001.com/">
+    <meta name="twitter:title"       content="Frank01001 - Personal Page">
+    <meta name="twitter:description" content="Francesco Panebianco (Frank01001) is an InfoSec Ph.D. Candidate at Politecnico di Milano.">
+    <meta name="twitter:image"       content="https://frank01001.com/static/images/preview.webp">
+    <meta name="twitter:image:alt"   content="Personal Preview">
 
     <!-- Fonts -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@300;400;500;600;700&display=swap">
@@ -74,7 +94,7 @@
                     </p>
                     <hr class="w-75">
                     <p class="text-light">
-                        24 y/o, InfoSec Ph.D. candidate at Politecnico di Milano.
+                        25 y/o, InfoSec Ph.D. candidate at Politecnico di Milano.
                         Department: <a href="https://www.deib.polimi.it/ita/personale/dettagli/1323872" style="color: green;">
                         DEIB</a>
                         <br><br>
@@ -98,6 +118,7 @@
                     <span style="margin-bottom: 1rem;">Open-source Resources</span>
                     <div style="display: flex; gap: 1rem; margin-bottom: 2rem;">
                         <a class="btn btn-light" href="/tools/tools.html">Tools</a>
+                        <a class="btn btn-light" href="/writeups-index.html">Writeups</a>
                         <a class="btn btn-light" href="/tshirt-designs.html">Clothing Designs</a>
                     </div>
                 </div>
@@ -151,17 +172,26 @@
                         DOI: <a href="https://doi.org/10.1145/3658644.3691391">10.1145/3658644.3691391</a>.
                     </li>
                     <li class="big-li">
-                        Marco Di Gennaro, Francesco Panebianco, Marco Pianta, Stefano Zanero, Michele Carminati.<br>
-                        <em>"Amatriciana: Exploiting Temporal GNNs for Robust and Efficient Money Laundering Detection"</em>.
-                        Workshop on AI for Financial Crime Fight @ IEEE ICDM 2024, December 9-12, 2024, Abu Dhabi, UAE.
-                        DOI: TBA<br>
-                        Proceedings TBA.
-                    </li>
-                    <li class="big-li">
                         Francesco Panebianco, Andrea Isgrò, Stefano Longari, Stefano Zanero, and Michele Carminati.<br>
                         <em>"Guessing As A Service: Large Language Models Are Not Yet Ready For Vulnerability Detection"</em>.
                         Joint National Conference on Cybersecurity (ITASEC & SERICS 2025), February 3-7, 2025, Bologna, Italy.
-                        DOI: TBA<br>
+                        <a href="https://ceur-ws.org/Vol-3962/paper14.pdf">Paper</a>
+                        <br>
+                    </li>
+                    <li class="big-li">
+                        Francesco Panebianco, Mario D'Onghia, Stefano Zanero, and Michele Carminati.<br>
+                        <em>"How Stealthy is Stealthy? Studying the Efficacy of Black-Box Adversarial Attacks in the Real World"</em>.
+                        In: Nemec Zlatolas, L., Rannenberg, K., Welzer, T., Garcia-Alfaro, J. (eds) ICT Systems Security and Privacy Protection.
+                        SEC 2025. IFIP Advances in Information and Communication Technology, vol 746. Springer, Cham. Maribor, Slovenia, May 21-23, 2025.
+                        DOI: <a href="https://doi.org/10.1007/978-3-031-92886-4_10">10.1007/978-3-031-92886-4_10</a>. <a href="https://link.springer.com/chapter/10.1007/978-3-031-92886-4_10">Proceedings</a>.
+                        <br>
+                    </li>
+                    <li class="big-li">
+                        Marco Di Gennaro, Francesco Panebianco, Marco Pianta, Stefano Zanero, Michele Carminati.<br>
+                        <em>"Amatriciana: Exploiting Temporal GNNs for Robust and Efficient Money Laundering Detection"</em>.
+                        Workshop on AI for Financial Crime Fight @ IEEE ICDM 2024, December 9-12, 2024, Abu Dhabi, UAE.
+                        DOI: <a href="https://doi.org/10.1109/ICDMW65004.2024.00039">10.1109/ICDMW65004.2024.00039</a>.
+                        <a href="https://www.computer.org/csdl/proceedings-article/icdmw/2024/306300a254/25buOcBrdT2">Proceedings</a>.
                     </li>
                 </ul>
                 <hr style="border-top: 1px solid #ccc; margin: 2rem 0;">
@@ -275,11 +305,35 @@
                         <td class="s-proj-table-descblock">
                             <p>Category: <span class="fw-bold">/pwn</span> /rev</p>
                             <ul class="list-unstyled">
-                                <li>Primary Team: <em>Tower of Hanoi</em> since Sep. 2023</li>
-                                <li>Secondary Team: <em>mhackeroni</em> since May 2024</li>
-                                <br>
+                                <li><em>Tower of Hanoi</em> since Sep. 2023</li>
+                                <li><em>mhackeroni</em> since May 2024</li>
+                                <br><br>
                                 <p class="mb-1">Major Competitions:</p>
+                                <li>DEF CON 32 CTF Quals (7th place)</li>
                                 <li>DEF CON 32 CTF Finals (6th place)</li>
+                                <li>DEF CON 33 CTF Quals (3rd place)</li>
+                            </ul>
+                        </td>
+                    </tr>
+                </table>
+                <div style="height: 2rem;"></div>
+                <h2>&nbsp;&nbsp;&nbsp;&nbsp;Challenge Author</h2>
+                <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Author of the following challenges:</p>
+
+                <table class="ctf-table">
+                    <tr class="s-proj-table-element">
+                        <td class="s-proj-table-idblock" style="width: 15%; text-align: center;">
+                            <a href="https://ctf.towerofhanoi.it/">
+                                <img src="/static/images/tohctf25-white.png" width="65%" alt="ToH CTF 2025">
+                            </a>
+                        </td>
+                        <td class="s-proj-table-descblock">
+                            <a href="https://ctftime.org/event/2833/">ToH CTF 2025</a>
+                            <p>Challenges:</p>
+                            <ul class="list-unstyled">
+                                <li><a href="https://towerofhanoi.it/writeups/2025-07-20-forsaken-tower/">Forsaken Tower</a> - <span class="fw-bold">/pwn</span></li>
+                                <li><a href="https://towerofhanoi.it/writeups/2025-07-20-retro-mania/">Retro Mania</a> - <span class="fw-bold">/rev</span></li>
+                                <li><a href="https://towerofhanoi.it/writeups/2025-07-20-just-a-pipe-dream/">Look at the Time!</a> - <span class="fw-bold">/misc</span></li>
                             </ul>
                         </td>
                     </tr>
@@ -308,6 +362,16 @@
                     </a>
                 </div> -->
                 <table class="smallproj-table">
+                    <tr class="s-proj-table-element">
+                        <td class="s-proj-table-idblock">
+                            <a href="https://ctrl-space.gg" class="s-proj-title">
+                                <span style="font-size: 3rem;">🛰</span> Landing Page for ctrl+space CTF (2025)
+                            </a>
+                        </td>
+                        <td class="s-proj-table-descblock">
+                            Landing page designer for the <a href="https://ctrl-space.gg">ctrl+space</a> CTF Quals and Finals. A CTF in space, organized by the European Space Agency (ESA), D-Orbit, and mhackeroni.
+                        </td>
+                    </tr>
                     <tr class="s-proj-table-element">
                         <td class="s-proj-table-idblock">
                             <a href="https://polimi-game-collective.itch.io/the-feline-paradox" class="s-proj-title">
