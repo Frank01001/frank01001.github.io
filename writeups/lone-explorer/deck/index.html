@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Control Deck – Hover Labels</title>
+<style>
+  /* Fixed-size stage so placement stays exact relative to your reference */
+  .deck-stage {
+    width: 600px;            /* <- set this to your exact deck width in px */
+    height: 340px;            /* <- set this to your exact deck height in px */
+    position: relative;
+    overflow: hidden;
+    background: #11111100;         /* just a safe backdrop in case your SVG is transparent */
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.25);
+  }
+
+  /* The injected SVG will stretch to fill the fixed stage while preserving aspect */
+  .deck-stage svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Hover/focus highlight: preserves original fill; adds a subtle glow */
+  .hover-hot {
+    filter: drop-shadow(0 0 6px rgba(255,255,255,0.85))
+            drop-shadow(0 0 2px rgba(0,0,0,0.3));
+    outline: none;
+  }
+
+  /* Tooltip */
+  .tooltip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, calc(-100% - 10px));
+    padding: 6px 10px;
+    font: 500 14px/1.2 system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+    color: white;
+    background: rgba(20, 20, 20, 0.95);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 8px;
+    pointer-events: none;
+    white-space: nowrap;
+    z-index: 5;
+    opacity: 0;
+    transition: opacity .12s ease, transform .12s ease;
+    will-change: transform, opacity;
+  }
+  .tooltip.visible {
+    opacity: 1;
+    transform: translate(-50%, calc(-100% - 12px));
+  }
+
+  /* Small arrow */
+  .tooltip::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -6px;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 6px solid rgba(20,20,20,0.95);
+  }
+
+  /* Optional: keyboard focus ring for accessibility */
+  .svg-focusable:focus {
+    filter: drop-shadow(0 0 6px rgba(0,150,255,0.9));
+  }
+
+  /* Nice cursor to imply interactivity */
+  .interactive {
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+  <div class="deck-stage" id="deckStage">
+    <!-- SVG will be injected here -->
+    <div class="tooltip" id="tooltip" role="tooltip" aria-hidden="true"></div>
+  </div>
+
+<script>
+const CONTROL_LABELS = {
+  // Optional overrides by element id if you want to force a label.
+  // "rect3-7": "Engine Start",
+};
+
+const SHAPE_TAGS = new Set(["path","rect","circle","ellipse","polygon","polyline","line"]);
+
+// Add a cache-busting param in dev so you always get the newest SVG
+const rawUrl = "deck.svg";
+const SVG_URL = `${rawUrl}?v=${Date.now()}`; // remove Date.now() in production if you want caching
+
+function getNsAttr(el, name) {
+  // Try plain, then inkscape namespace
+  return el.getAttribute(name) || el.getAttributeNS?.("http://www.inkscape.org/namespaces/inkscape", name) || null;
+}
+
+function getTitleChildText(el) {
+  const t = el.querySelector(":scope > title");
+  return t ? t.textContent.trim() : null;
+}
+
+function nearestGroupLabel(el) {
+  let cur = el.parentElement;
+  while (cur) {
+    const dl = cur.getAttribute?.("data-label");
+    if (dl) return dl.trim();
+    const t = getTitleChildText(cur);
+    if (t) return t;
+    const ink = getNsAttr(cur, "label");         // inkscape:label
+    if (ink) return ink.trim();
+    if (cur.id) return cur.id.trim();
+    cur = cur.parentElement;
+  }
+  return null;
+}
+
+function resolveLabel(el) {
+  const id = el.id?.trim();
+
+  // 1) Explicit map by element id
+  if (id && CONTROL_LABELS[id]) return CONTROL_LABELS[id];
+
+  // 2) data-label on the element
+  const dl = el.getAttribute?.("data-label");
+  if (dl) return dl.trim();
+
+  // 3) <title> child on the element
+  const t = (() => {
+    const n = el.querySelector(":scope > title");
+    return n ? n.textContent.trim() : null;
+  })();
+  if (t) return t;
+
+  // 4) inkscape:label on the element
+  const ink = el.getAttribute("inkscape:label") 
+           || el.getAttributeNS?.("http://www.inkscape.org/namespaces/inkscape", "label");
+  if (ink) return String(ink).trim();
+
+  // 5) Prefer the element's OWN id so you see your renamed ids
+  if (id) return id;
+
+  // 6) LAST resort: walk up to a parent group for a friendly label
+  let cur = el.parentElement;
+  while (cur) {
+    const gdl = cur.getAttribute?.("data-label");
+    if (gdl) return gdl.trim();
+    const gt = cur.querySelector?.(":scope > title");
+    if (gt) return gt.textContent.trim();
+    const gink = cur.getAttribute?.("inkscape:label") 
+              || cur.getAttributeNS?.("http://www.inkscape.org/namespaces/inkscape", "label");
+    if (gink) return String(gink).trim();
+    if (cur.id) return cur.id.trim();
+    cur = cur.parentElement;
+  }
+
+  return "Control";
+}
+
+
+function positionTooltip(tt, stage, x, y) {
+  const stageRect = stage.getBoundingClientRect();
+  const pad = 12;
+  let left = x - stageRect.left;
+  let top  = y - stageRect.top;
+  const ttRect = tt.getBoundingClientRect();
+  const halfW = ttRect.width / 2;
+  left = Math.max(pad + halfW, Math.min(stageRect.width - (pad + halfW), left));
+  tt.style.left = `${left}px`;
+  tt.style.top  = `${top}px`;
+}
+
+(async function init() {
+  const stage = document.getElementById("deckStage");
+  const tooltip = document.getElementById("tooltip");
+
+  // Hard-bust cache in JS too
+  const resp = await fetch(SVG_URL, { cache: "no-store" });
+  if (!resp.ok) {
+    console.error("Failed to load deck.svg");
+    stage.insertAdjacentHTML("beforeend", `<div style="color:white;padding:16px">Could not load deck.svg</div>`);
+    return;
+  }
+  const svgText = await resp.text();
+  stage.insertAdjacentHTML("afterbegin", svgText);
+
+  const svg = stage.querySelector("svg");
+  if (!svg) return;
+  svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+  svg.style.width = "100%";
+  svg.style.height = "100%";
+  svg.style.display = "block";
+
+  const selector = Array.from(SHAPE_TAGS).join(",");
+  const allShapes = [...svg.querySelectorAll(selector)];
+  const missing = [];
+
+  const makeInteractive = (el) => {
+    const label = resolveLabel(el);
+    if (!el.id && !CONTROL_LABELS[el.id ?? ""]) missing.push(label);
+
+    el.classList.add("interactive", "svg-focusable");
+    el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "button");
+    el.setAttribute("aria-label", label);
+
+    const show = (evt) => {
+      el.classList.add("hover-hot");
+      tooltip.textContent = label;
+      tooltip.classList.add("visible");
+      tooltip.setAttribute("aria-hidden", "false");
+      const pageX = evt.pageX ?? (evt.touches?.[0]?.pageX || 0);
+      const pageY = evt.pageY ?? (evt.touches?.[0]?.pageY || 0);
+      positionTooltip(tooltip, stage, pageX, pageY);
+    };
+    const move = (evt) => {
+      const pageX = evt.pageX ?? (evt.touches?.[0]?.pageX || 0);
+      const pageY = evt.pageY ?? (evt.touches?.[0]?.pageY || 0);
+      positionTooltip(tooltip, stage, pageX, pageY);
+    };
+    const hide = () => {
+      el.classList.remove("hover-hot");
+      tooltip.classList.remove("visible");
+      tooltip.setAttribute("aria-hidden", "true");
+    };
+
+    el.addEventListener("mouseenter", show);
+    el.addEventListener("mousemove", move);
+    el.addEventListener("mouseleave", hide);
+    el.addEventListener("focus", show);
+    el.addEventListener("blur", hide);
+    el.addEventListener("click", () => {
+      // Log both element id and the chosen label so you can map/verify easily
+      console.log("Clicked:", { id: el.id || "(no id)", label });
+    }, { passive: true });
+  };
+
+  allShapes.forEach(makeInteractive);
+
+  if (missing.length) {
+    console.groupCollapsed("Controls without explicit CONTROL_LABELS (labels resolved from SVG):");
+    missing.forEach(x => console.log(x));
+    console.groupEnd();
+  }
+})();
+</script>
+</body>
+</html>
