@@ -141,6 +141,39 @@ a {
     font-size: 1rem; /* Adjust font size for better readability */
 }
 
+.apple-logo {
+    width: 1.5rem;
+    height: 1.5rem;
+    object-fit: contain;
+    display: block;
+    flex: 0 0 auto;
+}
+
+.experience-item {
+    list-style: none;
+}
+
+.experience-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.experience-details {
+    margin-left: 2rem;
+}
+
+.experience-details > div {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.experience-details .material-icons {
+    width: 1.25rem;
+    font-size: 1.1rem;
+}
+
 @media (min-width: 1334px) {
     .col-lg-auto {
         width: 32rem !important;
